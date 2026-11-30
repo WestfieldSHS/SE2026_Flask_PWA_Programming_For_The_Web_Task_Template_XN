@@ -1,11 +1,11 @@
 import sqlite3 as sql
 
 def listShark():
-    con = sql.connect("database/data_source.db")
-    cur = con.cursor()
+    con = sql.connect("database/data_source.db") #connect to database
+    cur = con.cursor() #object as like pointer
     cur.execute('SELECT * FROM species ORDER BY common_name COLLATE NOCASE ASC')
-    data = cur.fetchall()
-    con.close()
+    data = cur.fetchall() #put matching rows from the cursor and stores them in "data"
+    con.close() #close database to prevent run out of mermory.
     return data
 
 def listSpeciesByConservationStatus(conservation_status):
@@ -93,8 +93,8 @@ def searchSharks(query, status="All"):
     return data
 
 def getSpecies(category="all", status="All", query=""):
-    con = sql.connect("database/data_source.db")
-    cur = con.cursor()
+    con = sql.connect("database/data_source.db") #1. Connect to SQLite file
+    cur = con.cursor() #2. Create database cursor
 
     sql_query = "SELECT * FROM species WHERE 1=1"
     params = []
@@ -114,7 +114,7 @@ def getSpecies(category="all", status="All", query=""):
 
     sql_query += " ORDER BY common_name COLLATE NOCASE ASC"
 
-    cur.execute(sql_query, params)
-    data = cur.fetchall()
+    cur.execute(sql_query, params) #3.Run parameterised SQL query
+    data = cur.fetchall() #4. Fetches matching rows as tuples
     con.close()
-    return data
+    return data #5. Send back to main.py

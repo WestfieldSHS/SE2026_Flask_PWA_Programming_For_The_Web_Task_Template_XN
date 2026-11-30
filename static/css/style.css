@@ -695,22 +695,22 @@ body {
 }
 
 .category-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-8px) /*card lift along the y axis in bright cyan*/;
   border-color: #14e6dd;
   box-shadow: 0 20px 40px rgba(20, 230, 221, 0.16);
 }
 
-.category-icon-wrap {
+.category-icon-wrap /*ciruclar frame*/{
   width: 115px;
   height: 115px;
-  border-radius: 50%;
+  border-radius: 50% /*round corner by 50%*, w n h = perfect circle*/;
   background: #0c1d3d;
   border: 1px solid rgba(20, 230, 221, 0.3);
-  display: flex;
+  display: flex /*flexbox container - easily showing all the items like content aand image inside*/;
   align-items: center;
   justify-content: center;
   margin-bottom: 1.5rem;
-  overflow: hidden;
+  overflow: hidden /*slices off anything sticking outside the radius 50% so image stay trapped inside the circle*/;
   transition: transform 0.3s ease, border-color 0.3s ease;
 }
 
@@ -745,4 +745,12 @@ body {
 
 .category-card:hover .category-icon {
   filter: invert(1) drop-shadow(0 0 8px rgba(20, 230, 221, 0.7));
+}
+
+/*
+.status-badge {
+  display: inline-block;
+  margin-top: 0.75rem;
+  color: #14e6dd;
+  border: 1px solid rgba(20, 230, 221, 0.4);
 }
