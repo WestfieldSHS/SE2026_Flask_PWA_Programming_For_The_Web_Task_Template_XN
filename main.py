@@ -46,5 +46,5 @@ def add():
     else: #GET request, create a blank form when user visit add
         return render_template('add.html') #render_template finds HTML file in /templates, fills in all its placeholders and sends the finished HTML page to user's browser
 
-if __name__ == '__main__':
+if __name__ == '__main__': #Run Flask server
     app.run(debug=True, host='0.0.0.0', port=5000)
