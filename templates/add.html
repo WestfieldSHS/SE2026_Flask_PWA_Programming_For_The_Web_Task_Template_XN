@@ -1,28 +1,34 @@
-{% extends 'layout.html' %} {% block title %}Subscribe to Newsletter{% endblock
-%} {% block content %}
+{% extends 'layout.html' %} {# Inherit navbar, CSS stylesheets, and footer from layout.html #}
+
+{% block title %}Subscribe to Newsletter{% endblock %} {# Sets the browser tab title specifically for this page #}
+
+{% block content %}
 <div class="form-container">
   <h1>📬 Subscribe to Our Newsletter</h1>
 
+  {# STATE 1: Flask passes is_done=True after saving the user to SQLite without errors #}
   {% if is_done %}
-  <!-- Success message (after successful submission) -->
   <div class="success-message">
     <h2>✅ Thank You for Subscribing!</h2>
     <p>We've received your subscription. You'll hear from us soon!</p>
-    <a href="/" class="btn-home">← Back to Home</a>
+    <a href="/" class="btn-home">← Back to Home</a> {# Links back to the home.html root route #}
   </div>
 
+  {# STATE 2 & 3: Runs on first page load (GET) or if Flask catches a database error (POST) #}
   {% else %}
-  <!-- Display error message if present -->
+
+  {# STATE 2: Flask catches sqlite3.IntegrityError (duplicate email) and passes an error message #}
   {% if error %}
   <div class="error-message">
     <p>⚠️ {{ error }}</p>
   </div>
   {% endif %}
 
-  <!-- Form (shown on initial visit or after error) -->
+  {# STATE 3: Sends form inputs securely via POST to @app.route('/add.html') instead of exposing them in the URL #}
   <form method="POST" action="/add.html" class="contact-form">
     <div class="form-group">
       <label for="name">Your Name:</label>
+      {# name="name" matches request.form['name'] in Flask; value keeps typed text if an error occurs #}
       <input
         type="text"
         id="name"
@@ -39,6 +45,7 @@
 
     <div class="form-group">
       <label for="email">Email Address:</label>
+      {# name="email" matches request.form['email'] in Flask; type="email" and pattern validate format in browser #}
       <input
         type="email"
         id="email"
