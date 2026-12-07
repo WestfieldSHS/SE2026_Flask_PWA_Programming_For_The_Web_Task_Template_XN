@@ -1,0 +1,112 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<div class="about-page">
+
+  <!-- 1. HERO BANNER -->
+  <section class="about-hero">
+    <div class="about-hero-overlay">
+      <span class="about-eyebrow">Ocean Wonders Catalogue</span>
+      <h1 id="about-heading">About <em>Us</em></h1>
+    </div>
+  </section>
+
+  <!-- 2. 3-COLUMN SPLIT EDITORIAL SECTION -->
+  <section class="about-editorial-band">
+    <div class="about-editorial-grid">
+      
+      <!-- Left: Vertical Rotated Brand Title -->
+      <div class="about-vertical-wrap">
+        <span class="about-vertical-title">Ocean Wonders</span>
+      </div>
+
+      <!-- Center: Stacked Editorial Copy -->
+      <div class="about-editorial-copy">
+        <div class="about-copy-block">
+          <h2>About Us</h2>
+          <p>
+            Earth's oceans cover over 70% of our planet and hold an extraordinary variety of life—from shallow coral reefs and coastal waters to the open sea and deep ocean floor. <em>Ocean Wonders</em> is an interactive global catalogue built to make discovering, comparing, and learning about marine animals effortless and engaging.
+          </p>
+        </div>
+
+        <div class="about-copy-block">
+          <h2>Why We Built It</h2>
+          <p>
+            Whether you're a student researching marine biology, a diver preparing for your next trip, or simply curious about what lives beneath the waves, <em>Ocean Wonders</em> brings reliable ocean knowledge together in one clean, searchable space.
+          </p>
+        </div>
+
+        <div class="about-copy-block">
+          <h2>Start Exploring</h2>
+          <p>
+            Browse species from every corner of the world—from the Indo-Pacific to polar waters—complete with high-resolution imagery, habitat notes, and conservation insights.
+          </p>
+          <div class="about-cta-wrap">
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: 3 Stacked Square Ocean Visuals -->
+      <div class="about-image-stack">
+        <img src="/static/images/coral_reef.jpg" alt="Coral reef marine life">
+        <img src="/static/images/about_deep.jpg" alt="Deep sea creature">
+        <img src="/static/images/about_mammal.jpg" alt="Ocean mammal underwater">
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 3. ASYMMETRIC FEATURES SECTION ("WHAT YOU CAN DO") -->
+  <section class="about-features-band">
+    <div class="about-features-grid">
+
+      <!-- Left Column: Visual + Short Summary + Pill Button -->
+      <div class="about-feature-aside">
+        <img src="/static/images/about_diver.jpg" alt="Underwater exploration" class="about-aside-img">
+        <p>
+          Every species profile pairs high-clarity visuals with quick-reference metrics so anyone can explore marine biology without heavy jargon.
+        </p>
+        <a href="{{ url_for('index') }}" class="btn-pill">Browse Species</a>
+      </div>
+
+      <!-- Right Column: Editorial Lead Statement + 4 Feature Points -->
+      <div class="about-feature-main">
+        <blockquote class="about-lead-statement">
+          “Understanding marine life is the first step toward protecting the waters that sustain our planet.”
+        </blockquote>
+
+        <div class="about-capabilities">
+          <h3>What You Can Do</h3>
+          <ul class="about-capability-list">
+            <li>
+              <strong>Explore Global Marine Life:</strong> Browse a curated database of ocean species from every corner of the world, complete with high-resolution imagery and quick-reference metrics.
+            </li>
+            <li>
+              <strong>Filter by What Matters:</strong> Narrow down species by category—including <strong>Fish</strong>, <strong>Mammals</strong>, <strong>Plankton</strong>, <strong>Reptiles</strong>, <strong>Cephalopods</strong>, and <strong>Cnidarians</strong>—and sort by name or conservation status.
+            </li>
+            <li>
+              <strong>Compare Key Specs at a Glance:</strong> Every species card highlights essential facts like <strong>weight</strong>, <strong>lifespan</strong>, <strong>diet</strong>, <strong>IUCN conservation status</strong>, and <strong>geographic distribution</strong>.
+            </li>
+            <li>
+              <strong>Dive Deeper:</strong> Open any species profile to uncover behavioral insights, anatomical traits, and ecological roles.
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 4. FULL-BLEED CLOSING QUOTE BANNER -->
+  <section class="about-quote-banner">
+    <div class="about-quote-inner">
+      <p>
+        <a href="{{ url_for('index') }}" class="btn-pill">Explore Catalogue</a>
+
+        “The sea, once it casts its spell, holds one in its net of wonder forever.”
+      </p>
+    </div>
+  </section>
+
+</div>
+{% endblock %}

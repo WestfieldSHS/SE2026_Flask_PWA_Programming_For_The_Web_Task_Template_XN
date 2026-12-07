@@ -753,3 +753,321 @@ body {
   color: #14e6dd;
   border: 1px solid rgba(20, 230, 221, 0.4);
 }
+
+/* ===========================================
+   ABOUT PAGE (/about.html) - EDITORIAL LAYOUT
+   =========================================== */
+.about-page {
+  width: 100%;
+  color: #ffffff;
+}
+
+/* 1. Hero Banner */
+.about-hero {
+  min-height: 44vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 4rem 2rem;
+  background:
+    linear-gradient(to bottom, rgba(6, 17, 40, 0.45), rgba(6, 17, 40, 0.85)),
+    url("/static/images/hero_divers.jpg") center 45% / cover no-repeat;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-eyebrow {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #14e6dd;
+  margin-bottom: 0.75rem;
+}
+
+.about-hero h1 {
+  font-size: 3.25rem;
+  font-weight: 700;
+  letter-spacing: -0.5px;
+  color: #ffffff;
+}
+
+.about-hero h1 em {
+  font-style: italic;
+  color: #14e6dd;
+}
+
+/* 2. 3-Column Split Editorial Band */
+.about-editorial-band {
+  background-color: #0b1d3f; /* Deep reef blue contrast band */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 5rem 2rem;
+}
+
+.about-editorial-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 70px 1fr 220px;
+  gap: 3rem;
+  align-items: stretch;
+}
+
+/* Vertical Rotated Brand Title */
+.about-vertical-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-vertical-title {
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-size: 2.6rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: rgba(255, 255, 255, 0.9);
+  white-space: nowrap;
+  user-select: none;
+}
+
+/* Center Stacked Copy */
+.about-editorial-copy {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 2.5rem;
+}
+
+.about-copy-block h2 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #14e6dd;
+  margin-bottom: 0.75rem;
+}
+
+.about-copy-block p {
+  font-size: 0.92rem;
+  line-height: 1.8;
+  color: #cbd5e1;
+}
+
+.about-cta-wrap {
+  margin-top: 1.5rem;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* Pill Outline Button (matches reference's rounded outline button) */
+.btn-pill {
+  display: inline-block;
+  padding: 0.55rem 2.25rem;
+  border: 1px solid rgba(20, 230, 221, 0.65);
+  border-radius: 999px;
+  color: #14e6dd;
+  text-decoration: none;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+  transition: all 0.25s ease;
+}
+
+.btn-pill:hover {
+  background-color: #14e6dd;
+  color: #061128;
+  border-color: #14e6dd;
+}
+
+/* Right Stacked Square Images */
+.about-image-stack {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+.about-image-stack img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+}
+
+/* 3. Asymmetric Features Band ("What You Can Do") */
+.about-features-band {
+  background-color: #061128;
+  padding: 5.5rem 2rem;
+}
+
+.about-features-grid {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 280px 1fr;
+  gap: 4.5rem;
+  align-items: start;
+}
+
+.about-feature-aside {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-aside-img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.4);
+}
+
+.about-feature-aside p {
+  font-size: 0.85rem;
+  line-height: 1.75;
+  color: #94a3b8;
+}
+
+.about-feature-aside .btn-pill {
+  text-align: center;
+}
+
+/* Right Side: Lead Quote + Capabilities List */
+.about-lead-statement {
+  font-size: 1.75rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: #ffffff;
+  margin-bottom: 3rem;
+  padding-bottom: 2rem;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.about-capabilities {
+  padding-left: 2rem;
+}
+
+.about-capabilities h3 {
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: #14e6dd;
+  margin-bottom: 1.25rem;
+}
+
+.about-capability-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.about-capability-list li {
+  position: relative;
+  padding-left: 1.5rem;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #cbd5e1;
+}
+
+.about-capability-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.65rem;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: #14e6dd;
+}
+
+.about-capability-list strong {
+  color: #ffffff;
+}
+
+/* 4. Closing Full-Bleed Quote Banner */
+.about-quote-banner {
+  padding: 5.5rem 2rem;
+  text-align: center;
+  background:
+    linear-gradient(to bottom, rgba(6, 17, 40, 0.72), rgba(4, 11, 26, 0.9)),
+    url("/static/images/hero_divers.jpg") center 70% / cover no-repeat;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-quote-inner {
+  max-width: 720px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.about-quote-badge {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid rgba(20, 230, 221, 0.6);
+  color: #14e6dd;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-quote-inner p {
+  font-size: 1.45rem;
+  font-weight: 600;
+  line-height: 1.55;
+  color: #ffffff;
+}
+
+/* Responsive Adjustments for About Page */
+@media (max-width: 850px) {
+  .about-editorial-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-vertical-wrap {
+    justify-content: flex-start;
+  }
+
+  .about-vertical-title {
+    writing-mode: horizontal-tb;
+    transform: none;
+    font-size: 2rem;
+  }
+
+  .about-image-stack {
+    flex-direction: row;
+  }
+
+  .about-image-stack img {
+    width: calc(33.333% - 1rem);
+  }
+
+  .about-features-grid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+
+  .about-capabilities {
+    padding-left: 0;
+  }
+
+  .about-lead-statement {
+    font-size: 1.4rem;
+  }
+}
