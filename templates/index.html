@@ -1,13 +1,14 @@
-{% extends 'layout.html' %} {# Inherit navbar, head, and footer from layout.html #}
+{% extends 'layout.html' %}
 {% block content %}
 <div class="page-wrapper">
 
   {# 1. Search Bar #}
   <form action="/explore" method="GET" class="search-form">
-    {# Submit whatever the user types directly into the URL as ?q=... #}
+    {% if active_category and active_category != 'all' %}
+    <input type="hidden" name="category" value="{{ active_category }}" />
+    {% endif %}
     {% if active_status and active_status != 'All' %}
     <input type="hidden" name="conservation_status" value="{{ active_status }}" />
-    {# Preserve active filter if user searches while a conservation status is already selected #}
     {% endif %}
     <input
       type="text"
@@ -19,40 +20,35 @@
     />
     <button type="submit" class="search-btn">Search</button>
     {% if search_query %}
-    <a href="/explore?conservation_status={{ active_status }}" class="clear-search-btn">Clear</a>
+    <a href="/explore?category={{ active_category or 'all' }}&conservation_status={{ active_status or 'All' }}" class="clear-search-btn">Clear</a>
     {% endif %}
   </form>
 
   {# 2. Conservation Filter Buttons #}
   <div class="filter-buttons">
-    <a href="/explore?q={{ search_query or '' }}" class="filter-btn {% if active_status == 'All' %}active{% endif %}">All</a>
-    <a href="/explore?conservation_status=Endangered&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Endangered' %}active{% endif %}">Endangered</a>
-    <a href="/explore?conservation_status=Vulnerable&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Vulnerable' %}active{% endif %}">Vulnerable</a>
-    <a href="/explore?conservation_status=Near%20Threatened&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Near Threatened' %}active{% endif %}">Near Threatened</a>
-    <a href="/explore?conservation_status=Least%20Concern&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Least Concern' %}active{% endif %}">Least Concern</a>
-    {# {{ search_query or "" }} keeps current search active when switching filters | {% if active_status == "..." %} adds active CSS so user knows which button is on #}
+    <a href="/explore?category={{ active_category or 'all' }}&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'All' or not active_status %}active{% endif %}">All</a>
+    <a href="/explore?category={{ active_category or 'all' }}&conservation_status=Endangered&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Endangered' %}active{% endif %}">Endangered</a>
+    <a href="/explore?category={{ active_category or 'all' }}&conservation_status=Vulnerable&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Vulnerable' %}active{% endif %}">Vulnerable</a>
+    <a href="/explore?category={{ active_category or 'all' }}&conservation_status=Near%20Threatened&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Near Threatened' %}active{% endif %}">Near Threatened</a>
+    <a href="/explore?category={{ active_category or 'all' }}&conservation_status=Least%20Concern&q={{ search_query or '' }}" class="filter-btn {% if active_status == 'Least Concern' %}active{% endif %}">Least Concern</a>
   </div>
 
   {# 3. Shark Grid OR Scuba Diver Empty State #}
-  {% if content %} {# Check if content exists; if so, show the A-Z scrubber and cards #}
-  {# Apple-style Floating A-Z Scrubber Rail #}
+  {% if content %}
   <aside class="alpha-index" id="alphaIndex" aria-label="Alphabetical index">
-    {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %} {# Loop through every letter #}
+    {% for letter in "ABCDEFGHIJKLMNOPQRSTUVWXYZ" %}
     <button type="button" class="alpha-letter" data-target="{{ letter }}">{{ letter }}</button>
-    {# data-target="{{ letter }}" lets JavaScript scroll to the chosen letter's section #}
     {% endfor %}
   </aside>
 
   <div class="container" id="sharkGrid">
-    {% for row in content %} {# Create a card for every row returned by the database #}
-    <div class="card" data-letter="{{ row[2][0] | upper }}"> {# Grab first letter of common name (index 2), | upper capitalises it and attaches it to the card #}
+    {% for row in content %}
+    <div class="card" data-letter="{{ row[2][0] | upper }}">
       <img
         class="card-image"
         src="/static/images/{{ row[7] }}"
         alt="Image of {{ row[2] }}"
       />
-
-      {# <span class="status-badge">{{ row[3] }}</span> #}
       <h2 class="card-name">{{ row[2] }}</h2>
       <p class="card-scientific"><em>{{ row[1] }}</em></p>
       <p class="card-about">{{ row[6] }}</p>
@@ -62,7 +58,7 @@
     </div>
     {% endfor %} 
   </div>
-  {% else %} {# Display diver_searching.png when zero results match the search or filter #}
+  {% else %}
   <div class="no-results">
     <img
       src="/static/images/diver_searching.png"

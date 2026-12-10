@@ -43,3 +43,27 @@ VALUES (
     'Least Concern',
     'jellyfish'
 )
+
+INSERT INTO species (
+    scientific_name,
+    common_name,
+    phylum,
+    class,
+    hyperlink,
+    about,
+    image,
+    conservation_status,
+    category
+
+)
+VALUES (
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    '',
+    ''
+)
